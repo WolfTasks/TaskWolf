@@ -1,10 +1,8 @@
 import React from 'react'
-import ReactGridLayout, { WidthProvider } from 'react-grid-layout/legacy'
+import ReactGridLayout, { useContainerWidth, type Layout } from 'react-grid-layout'
 import 'react-grid-layout/css/styles.css'
 import 'react-resizable/css/styles.css'
 import { WidgetData } from '@/hooks/useProjectDashboard'
-
-const ResponsiveGrid = WidthProvider(ReactGridLayout)
 
 interface Props {
   widgets: WidgetData[]
@@ -14,7 +12,9 @@ interface Props {
 }
 
 export function DashboardCanvas({ widgets, editMode, onLayoutChange, renderWidget }: Props) {
-  const layout = widgets.map(w => ({
+  const { width, containerRef, mounted } = useContainerWidth()
+
+  const layout: Layout = widgets.map(w => ({
     i: w.id,
     x: w.gridX,
     y: w.gridY,
@@ -22,8 +22,8 @@ export function DashboardCanvas({ widgets, editMode, onLayoutChange, renderWidge
     h: w.gridH,
   }))
 
-  const handleLayoutChange = (newLayout: readonly any[]) => {
-    const items = newLayout.map((item: any) => ({
+  const handleLayoutChange = (newLayout: Layout) => {
+    const items = newLayout.map(item => ({
       widgetId: item.i,
       gridX: item.x,
       gridY: item.y,
@@ -34,21 +34,24 @@ export function DashboardCanvas({ widgets, editMode, onLayoutChange, renderWidge
   }
 
   return (
-    <ResponsiveGrid
-      className="layout"
-      layout={layout}
-      cols={12}
-      rowHeight={60}
-      isDraggable={editMode}
-      isResizable={editMode}
-      onLayoutChange={handleLayoutChange}
-      draggableHandle=".drag-handle"
-    >
-      {widgets.map(w => (
-        <div key={w.id}>
-          {renderWidget(w)}
-        </div>
-      ))}
-    </ResponsiveGrid>
+    <div ref={containerRef}>
+      {mounted && (
+        <ReactGridLayout
+          className="layout"
+          width={width}
+          layout={layout}
+          gridConfig={{ cols: 12, rowHeight: 60 }}
+          dragConfig={{ enabled: editMode, handle: '.drag-handle' }}
+          resizeConfig={{ enabled: editMode }}
+          onLayoutChange={handleLayoutChange}
+        >
+          {widgets.map(w => (
+            <div key={w.id}>
+              {renderWidget(w)}
+            </div>
+          ))}
+        </ReactGridLayout>
+      )}
+    </div>
   )
 }
