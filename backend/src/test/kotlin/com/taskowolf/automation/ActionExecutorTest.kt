@@ -57,6 +57,14 @@ class ActionExecutorTest {
     }
 
     @Test
+    fun `SET_PRIORITY ignores an unknown priority`() {
+        val issue = makeIssue()
+        executor.execute(listOf(makeAction(ActionType.SET_PRIORITY, """{"priority":"URGENT"}""")), issue)
+        verify(exactly = 0) { issue.priority = any() }
+        verify(exactly = 0) { issueRepo.save(any()) }
+    }
+
+    @Test
     fun `SEND_NOTIFICATION calls notificationService`() {
         val issue = makeIssue()
         executor.execute(listOf(makeAction(ActionType.SEND_NOTIFICATION, """{"message":"Hello"}""")), issue)

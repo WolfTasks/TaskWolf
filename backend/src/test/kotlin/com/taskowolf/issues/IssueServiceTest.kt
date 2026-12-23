@@ -157,7 +157,7 @@ class IssueServiceTest {
         every { issueRepository.save(any()) } returnsArgument 0
 
         val events = mutableListOf<Any>()
-        every { eventPublisher.publish(capture(events)) } answers { Unit }
+        every { eventPublisher.publish(capture(events)) } just Runs
 
         service.update("WOLF", issue.id, UpdateIssueRequest(title = "New Title"), owner)
 
@@ -180,7 +180,7 @@ class IssueServiceTest {
         every { workflowService.validateTransition(any(), any(), any()) } just Runs
 
         val events = mutableListOf<Any>()
-        every { eventPublisher.publish(capture(events)) } answers { Unit }
+        every { eventPublisher.publish(capture(events)) } just Runs
 
         service.update("WOLF", issue.id, UpdateIssueRequest(statusId = newStatus.id), owner)
 
@@ -455,7 +455,7 @@ class IssueServiceTest {
         every { issueRepository.save(any()) } returnsArgument 0
 
         val events = mutableListOf<Any>()
-        every { eventPublisher.publish(capture(events)) } answers { Unit }
+        every { eventPublisher.publish(capture(events)) } just Runs
 
         val updated = service.update("WOLF", issue.id,
             UpdateIssueRequest(clearStoryPoints = true),
