@@ -42,8 +42,9 @@ class ActionExecutor(
                 ActionType.SET_PRIORITY -> {
                     val priority = params["priority"]
                     if (priority != null) {
-                        runCatching {
-                            issue.priority = IssuePriority.valueOf(priority)
+                        // Unknown priority names are ignored, as before.
+                        IssuePriority.entries.firstOrNull { it.name == priority }?.let {
+                            issue.priority = it
                             dirty = true
                         }
                     }
