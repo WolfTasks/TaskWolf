@@ -52,11 +52,6 @@ updates:
       # migration, not a batched Dependabot PR. Drop this when doing that upgrade.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
-      # react-grid-layout 3.x drops the `react-grid-layout/legacy` entrypoint
-      # used by DashboardCanvas.tsx; the grouped bump in #218 broke `tsc`.
-      # Migrating to the v3 API is a separate, hand-driven change. (2026-12-23)
-      - dependency-name: "react-grid-layout"
-        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
