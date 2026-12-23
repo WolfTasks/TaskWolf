@@ -22,6 +22,11 @@ updates:
       # or drop it when tackling a specific major upgrade by hand.
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # CodeQL (java-kotlin) only supports Kotlin < 2.4.30; Kotlin 2.5.0 in
+      # PR #219 broke the CodeQL analysis. Spring Boot 4.2.x itself still pins
+      # 2.4.21. Drop this once CodeQL supports Kotlin 2.5. (2026-12-23)
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [">=2.5.0"]
 
   - package-ecosystem: npm
     directory: /frontend
